@@ -2,8 +2,26 @@ package quizapplication;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class Login extends JFrame {
+public class Login extends JFrame implements ActionListener {
+       private JButton rules;
+       private JButton exit;
+       public JLabel name;
+       public JTextField nameField;
+
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if(e.getSource()==rules){
+           String name = ((JTextField)getContentPane().getComponent(3)).getText().toUpperCase();
+            setVisible(false);
+            new Rules(name);
+        }else if(e.getSource()==exit){
+            setVisible(false);
+    }
+}
     public  Login(){
         getContentPane().setBackground(Color.cyan);
         setLayout(null);
@@ -18,7 +36,7 @@ public class Login extends JFrame {
 
 
 
-        JLabel headding = new JLabel("Welcome to Quiz Application");
+        JLabel headding = new JLabel("Welcome to QuizPoint");
         // use a shared left X and width so labels align
         int labelX = 700;
         int labelWidth = 400;
@@ -27,7 +45,7 @@ public class Login extends JFrame {
         headding.setForeground(Color.black);
         add(headding);
 
-        JLabel name = new JLabel("Enter Your Name");
+        name = new JLabel("Enter Your Name");
         // place the name label under the heading using the same left X for alignment
         name.setBounds(labelX, 120, labelWidth, 30);
         // slightly smaller font so the text fits and lines look balanced
@@ -35,6 +53,10 @@ public class Login extends JFrame {
         name.setForeground(Color.black);
         name.setHorizontalAlignment(SwingConstants.LEFT);
         add(name);
+
+        nameField = new JTextField();
+        nameField.setBounds(labelX, 160, 300, 30);
+        add(nameField);
 
         // add a text field for entering the user's name, aligned with the label
         JTextField nameField = new JTextField();
@@ -44,16 +66,18 @@ public class Login extends JFrame {
         nameField.requestFocusInWindow();
         add(nameField);
 
-        JButton rules = new JButton("Rules");
+        rules = new JButton("Rules");
         rules.setBounds(labelX, 220, 120, 30);
         rules.setBackground(Color.blue);
         rules.setForeground(Color.blue);
+        rules.addActionListener(this);
         add(rules);
 
-        JButton exit = new JButton("Back");
+        exit = new JButton("Exit");
         exit.setBounds(labelX + 180, 220, 120, 30);
         exit.setBackground(Color.red);
         exit.setForeground(Color.red);
+        exit.addActionListener(this);
         add(exit);
 
 
@@ -67,10 +91,4 @@ public class Login extends JFrame {
 
     }
 
-
-    public static void main(String[] args) {
-        new Login();
-        //System.out.println("This is me");
-
-    }
 }
